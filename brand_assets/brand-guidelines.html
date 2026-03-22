@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Enchanted Rosie — Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:    #0D0620;
+      --royal:   #1E0740;
+      --purple:  #3B0764;
+      --violet:  #9333EA;
+      --lavender:#C084FC;
+      --gold:    #C9A84C;
+      --gold-bright: #F0C040;
+      --gold-pale:   #FDE68A;
+      --cream:   #FDF8F0;
+      --muted:   #9D8FAA;
+    }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+    }
+
+    /* ── DOCUMENT WRAPPER ── */
+    .doc {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 48px 80px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 40px;
+      margin-bottom: 56px;
+      gap: 40px;
+    }
+    .header-logo { flex-shrink: 0; }
+    .header-logo img { width: 200px; height: auto; }
+    .header-text { text-align: right; }
+    .header-eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+    .header-title span { color: var(--gold); }
+    .header-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .col { display: flex; flex-direction: column; gap: 36px; }
+
+    /* ── SECTION CARD ── */
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      padding: 28px 30px;
+    }
+    .card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(201,168,76,0.2);
+    }
+
+    /* ── LOGO SECTION ── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .logo-swatch {
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-swatch img { width: 120px; height: auto; }
+    .logo-swatch.dark  { background: var(--deep); border: 1px solid rgba(201,168,76,0.2); }
+    .logo-swatch.light { background: var(--cream); }
+    .logo-swatch.purple-bg { background: var(--purple); }
+    .logo-swatch.gold-bg { background: linear-gradient(135deg, #C9A84C, #F0C040); }
+    .logo-tag {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .logo-swatch.light .logo-tag,
+    .logo-swatch.gold-bg .logo-tag { color: var(--deep); }
+    .logo-swatch.dark .logo-tag,
+    .logo-swatch.purple-bg .logo-tag { color: var(--muted); }
+
+    /* ── COLORS ── */
+    .color-list { display: flex; flex-direction: column; gap: 10px; }
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .color-swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .color-info { flex: 1; }
+    .color-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .color-hex {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .color-role {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .font-list { display: flex; flex-direction: column; gap: 18px; }
+    .font-item { border-left: 2px solid rgba(201,168,76,0.3); padding-left: 14px; }
+    .font-sample {
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+    .font-meta { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+    .font-use  { font-size: 10px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px; }
+
+    /* ── BUTTONS ── */
+    .btn-showcase { display: flex; flex-direction: column; gap: 14px; }
+    .btn-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .btn-example {
+      padding: 11px 26px;
+      border-radius: 6px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: default;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #C9A84C, #F0C040);
+      color: #0D0620;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-ghost {
+      background: rgba(147,51,234,0.15);
+      color: var(--lavender);
+      border: 1px solid rgba(147,51,234,0.35);
+    }
+    .btn-dark {
+      background: var(--royal);
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+
+    /* ── ICONOGRAPHY ── */
+    .icon-list { display: flex; flex-direction: column; gap: 10px; }
+    .icon-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+    .icon-bullet {
+      color: var(--gold);
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── BRAND VOICE ── */
+    .voice-list { display: flex; flex-direction: column; gap: 8px; }
+    .voice-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--cream);
+    }
+    .voice-check {
+      width: 18px;
+      height: 18px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      color: var(--gold);
+    }
+
+    /* ── SOCIAL ── */
+    .social-box {
+      background: linear-gradient(135deg, rgba(147,51,234,0.15), rgba(201,168,76,0.08));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .social-handle {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--gold);
+    }
+    .social-meta { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">
+      <img src="logo.svg" alt="The Enchanted Rosie"/>
+    </div>
+    <div class="header-text">
+      <div class="header-eyebrow">Brand Identity System</div>
+      <div class="header-title">Brand<br/><span>Guidelines</span></div>
+      <div class="header-sub">Build a whimsical, enchanting brand that converts.</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="col">
+
+      <!-- LOGO SECTION -->
+      <div class="card">
+        <div class="card-label">Logo &amp; Usage</div>
+        <div class="logo-grid">
+          <div class="logo-swatch dark">
+            <img src="logo.svg" alt="Full Color Logo"/>
+            <div class="logo-tag">Full Color</div>
+          </div>
+          <div class="logo-swatch light">
+            <img src="logo.svg" alt="Light Background Logo"/>
+            <div class="logo-tag">Light BG</div>
+          </div>
+          <div class="logo-swatch purple-bg">
+            <img src="logo.svg" alt="Purple Background Logo"/>
+            <div class="logo-tag">On Purple</div>
+          </div>
+          <div class="logo-swatch gold-bg">
+            <img src="logo.svg" alt="Gold Background Logo"/>
+            <div class="logo-tag">On Gold</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ICONOGRAPHY -->
+      <div class="card">
+        <div class="card-label">Iconography Style</div>
+        <div class="icon-list">
+          <div class="icon-item"><span class="icon-bullet">✦</span>Delicate, 4-pointed sparkle stars as the primary motif</div>
+          <div class="icon-item"><span class="icon-bullet">✦</span>Rose blooms — open, layered, never flat or geometric</div>
+          <div class="icon-item"><span class="icon-bullet">✦</span>Thin stroke weight (1–1.5px), rounded caps, no harsh edges</div>
+          <div class="icon-item"><span class="icon-bullet">✦</span>Gold or lavender on dark; deep purple on light</div>
+          <div class="icon-item"><span class="icon-bullet">✦</span>Always pair icons with generous negative space</div>
+        </div>
+      </div>
+
+      <!-- BRAND VOICE -->
+      <div class="card">
+        <div class="card-label">Brand Voice</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.7;">
+          Whimsical · Feminine · Aspirational · Story-driven
+        </p>
+        <div class="voice-list">
+          <div class="voice-item"><span class="voice-check">✓</span>Speak like a best friend who has great taste</div>
+          <div class="voice-item"><span class="voice-check">✓</span>Reference fantasy, fairy-tale, and pop culture worlds</div>
+          <div class="voice-item"><span class="voice-check">✓</span>Use evocative language — "enchanted", "dreamy", "magical"</div>
+          <div class="voice-item"><span class="voice-check">✓</span>Keep copy concise; let the product do the heavy lifting</div>
+          <div class="voice-item"><span class="voice-check">✓</span>Never corporate or stiff — always warm and inviting</div>
+        </div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="card">
+        <div class="card-label">Social &amp; Digital</div>
+        <div class="social-box">
+          <div>
+            <div class="social-handle">@theenchantedrosie</div>
+            <div class="social-meta">Instagram · Poshmark</div>
+          </div>
+          <div style="font-size:28px; opacity:0.4;">✦</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="icon-list">
+            <div class="icon-item"><span class="icon-bullet">✦</span>Post palette: deep purple, gold, and blush backgrounds only</div>
+            <div class="icon-item"><span class="icon-bullet">✦</span>Caption tone: playful, theme-specific storytelling</div>
+            <div class="icon-item"><span class="icon-bullet">✦</span>Hashtag clusters: #bagcharm #pocketbookcharm #cottagecore #bridgerton</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /LEFT COL -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="col">
+
+      <!-- COLORS -->
+      <div class="card">
+        <div class="card-label">Logo &amp; Colors</div>
+        <div class="color-list">
+          <div class="color-row">
+            <div class="color-swatch" style="background:#0D0620;border:1px solid rgba(255,255,255,0.1);"></div>
+            <div class="color-info">
+              <div class="color-name">Midnight</div>
+              <div class="color-hex">#0D0620</div>
+              <div class="color-role">Primary Background</div>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:#3B0764;"></div>
+            <div class="color-info">
+              <div class="color-name">Dark Plum</div>
+              <div class="color-hex">#3B0764</div>
+              <div class="color-role">Secondary Background · Sections</div>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:#9333EA;"></div>
+            <div class="color-info">
+              <div class="color-name">Bright Violet</div>
+              <div class="color-hex">#9333EA</div>
+              <div class="color-role">Accent · CTAs · Hover States</div>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:#C084FC;"></div>
+            <div class="color-info">
+              <div class="color-name">Lavender</div>
+              <div class="color-hex">#C084FC</div>
+              <div class="color-role">Soft Accent · Tags · Overlays</div>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:linear-gradient(135deg,#C9A84C,#F0C040);"></div>
+            <div class="color-info">
+              <div class="color-name">Enchanted Gold</div>
+              <div class="color-hex">#C9A84C → #F0C040</div>
+              <div class="color-role">Primary Accent · Logo · Headlines</div>
+            </div>
+          </div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:#FDF8F0;"></div>
+            <div class="color-info">
+              <div class="color-name">Warm Cream</div>
+              <div class="color-hex">#FDF8F0</div>
+              <div class="color-role">Body Text · Light Surfaces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TYPOGRAPHY -->
+      <div class="card">
+        <div class="card-label">Typography</div>
+        <div class="font-list">
+          <div class="font-item">
+            <div class="font-sample" style="font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:-0.02em;">
+              Cormorant Garamond
+            </div>
+            <div class="font-meta">SemiBold 600 · Display &amp; Headings</div>
+            <div class="font-use">H1 · H2 · Product Names · Hero</div>
+          </div>
+          <div class="font-item">
+            <div class="font-sample" style="font-family:'Great Vibes',cursive;font-size:32px;color:var(--gold);">
+              Great Vibes
+            </div>
+            <div class="font-meta">Regular · Script &amp; Whimsy Accents</div>
+            <div class="font-use">Taglines · "The" prefix · Labels</div>
+          </div>
+          <div class="font-item">
+            <div class="font-sample" style="font-family:'Raleway',sans-serif;font-weight:400;font-size:18px;color:var(--muted);">
+              Raleway
+            </div>
+            <div class="font-meta">Light 300 / Regular 400 / Medium 500 · Body</div>
+            <div class="font-use">Body Copy · Navigation · Captions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="card">
+        <div class="card-label">Button Style</div>
+        <div class="btn-showcase">
+          <div>
+            <div class="btn-row">
+              <span class="btn-example btn-primary">Shop Now</span>
+              <span class="btn-label">Primary · Gold Gradient · Dark text</span>
+            </div>
+          </div>
+          <div>
+            <div class="btn-row">
+              <span class="btn-example btn-secondary">View Collection</span>
+              <span class="btn-label">Secondary · Gold outline</span>
+            </div>
+          </div>
+          <div>
+            <div class="btn-row">
+              <span class="btn-example btn-ghost">Learn More</span>
+              <span class="btn-label">Ghost · Violet tint</span>
+            </div>
+          </div>
+          <div>
+            <div class="btn-row">
+              <span class="btn-example btn-dark">Explore</span>
+              <span class="btn-label">Dark · Subtle surface</span>
+            </div>
+          </div>
+          <div style="margin-top:6px;">
+            <div class="icon-list">
+              <div class="icon-item"><span class="icon-bullet">✦</span>Border radius: 6px (refined, not pill)</div>
+              <div class="icon-item"><span class="icon-bullet">✦</span>Letter-spacing: 0.15em · uppercase · Raleway 600</div>
+              <div class="icon-item"><span class="icon-bullet">✦</span>Hover: gold box-shadow + slight scale(1.02)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /RIGHT COL -->
+
+  </div><!-- /GRID -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">The Enchanted Rosie</div>
+    <div>Brand Guidelines v1.0 · 2025</div>
+    <div>@theenchantedrosie · theenchantedrosie.com</div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 390" width="460" height="390">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Great+Vibes&amp;display=swap');
+    </style>
+
+    <!-- ══════════════════════════════════
+         HEAT GRADIENT — radial from rose center
+         userSpaceOnUse so all petals share one gradient:
+         base near (205,115) = white-hot gold
+         tips far from center = deep crimson
+    ══════════════════════════════════ -->
+    <radialGradient id="meltPetal" gradientUnits="userSpaceOnUse"
+      cx="205" cy="115" r="100">
+      <stop offset="0%"   stop-color="#FFE890"/>
+      <stop offset="10%"  stop-color="#FFB030"/>
+      <stop offset="25%"  stop-color="#FF6818"/>
+      <stop offset="44%"  stop-color="#E82030"/>
+      <stop offset="65%"  stop-color="#C01828"/>
+      <stop offset="83%"  stop-color="#880018"/>
+      <stop offset="100%" stop-color="#440010"/>
+    </radialGradient>
+
+    <!-- Slightly lighter variant for top petal layers (middle/inner) -->
+    <radialGradient id="meltPetalBright" gradientUnits="userSpaceOnUse"
+      cx="205" cy="115" r="85">
+      <stop offset="0%"   stop-color="#FFF0A0"/>
+      <stop offset="12%"  stop-color="#FFD060"/>
+      <stop offset="28%"  stop-color="#FF8020"/>
+      <stop offset="46%"  stop-color="#F03040"/>
+      <stop offset="65%"  stop-color="#D02038"/>
+      <stop offset="85%"  stop-color="#A01828"/>
+      <stop offset="100%" stop-color="#700018"/>
+    </radialGradient>
+
+    <!-- Core petals (youngest, barely solid — almost molten) -->
+    <radialGradient id="meltCore" gradientUnits="userSpaceOnUse"
+      cx="205" cy="115" r="55">
+      <stop offset="0%"   stop-color="#FFFFFF"/>
+      <stop offset="18%"  stop-color="#FFF0A0"/>
+      <stop offset="40%"  stop-color="#FFD060"/>
+      <stop offset="68%"  stop-color="#FF9030"/>
+      <stop offset="100%" stop-color="#F06040"/>
+    </radialGradient>
+
+    <!-- DRIP gradient (top=hottest, tip=cooling) -->
+    <linearGradient id="dripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#FFE070"/>
+      <stop offset="18%"  stop-color="#FFB030"/>
+      <stop offset="42%"  stop-color="#FF8020"/>
+      <stop offset="70%"  stop-color="#FF5808"/>
+      <stop offset="88%"  stop-color="#E03C00"/>
+      <stop offset="100%" stop-color="#B02800"/>
+    </linearGradient>
+
+    <!-- Drip tip bead (the round droplet at bottom) -->
+    <radialGradient id="dripBead" cx="40%" cy="35%" r="65%">
+      <stop offset="0%"   stop-color="#FFE870"/>
+      <stop offset="45%"  stop-color="#FF8820"/>
+      <stop offset="100%" stop-color="#C04000"/>
+    </radialGradient>
+
+    <!-- MOLTEN POOL -->
+    <radialGradient id="poolGrad" cx="50%" cy="40%" r="55%">
+      <stop offset="0%"   stop-color="#FFD060" stop-opacity="0.9"/>
+      <stop offset="35%"  stop-color="#FF8020" stop-opacity="0.75"/>
+      <stop offset="70%"  stop-color="#E04000" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#800000" stop-opacity="0.2"/>
+    </radialGradient>
+
+    <!-- TEXT GOLD -->
+    <linearGradient id="txtGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#A87820"/>
+      <stop offset="30%"  stop-color="#F0C040"/>
+      <stop offset="65%"  stop-color="#F8E070"/>
+      <stop offset="100%" stop-color="#C09030"/>
+    </linearGradient>
+
+    <!-- ══ FILTERS ══ -->
+
+    <!-- Glow levels for ambient heat -->
+    <filter id="glow30" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="glow20" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="glow12" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glow5" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+
+    <!-- Gold sparkle glow -->
+    <filter id="goldGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1.4 0.6 0 0 0.1  0.9 0.9 0 0 0  0 0 0 0 0  0 0 0 1.5 0" result="gb"/>
+      <feMerge><feMergeNode in="gb"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Drip glow -->
+    <filter id="dripGlow" x="-40%" y="-20%" width="180%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1.2 0.3 0 0 0.2  0.4 0.3 0 0 0  0 0 0 0 0  0 0 0 1 0" result="ob"/>
+      <feMerge><feMergeNode in="ob"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Center white-hot bloom -->
+    <filter id="whiteHot" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Petal highlight ridge -->
+    <filter id="ridge" x="-10%" y="-5%" width="120%" height="110%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 1 — AMBIENT HEAT GLOW (behind everything)
+  ═══════════════════════════════════════════════════════════ -->
+
+  <!-- Outermost heat haze -->
+  <ellipse cx="205" cy="130" rx="130" ry="115"
+    fill="#FF3A00" opacity="0.13" filter="url(#glow30)"/>
+  <!-- Mid heat ring -->
+  <ellipse cx="205" cy="125" rx="95" ry="85"
+    fill="#FF6010" opacity="0.22" filter="url(#glow20)"/>
+  <!-- Inner heat -->
+  <ellipse cx="205" cy="120" rx="62" ry="58"
+    fill="#FFB020" opacity="0.35" filter="url(#glow12)"/>
+  <!-- Tight gold glow -->
+  <ellipse cx="205" cy="116" rx="34" ry="32"
+    fill="#FFD860" opacity="0.55" filter="url(#glow5)"/>
+  <!-- Hottest core glow -->
+  <circle cx="205" cy="115" r="16"
+    fill="#FFF8D0" opacity="0.75" filter="url(#glow2)"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 2 — MOLTEN DRIPS
+       (drawn before rose so they appear from under petals)
+  ═══════════════════════════════════════════════════════════ -->
+  <g filter="url(#dripGlow)">
+
+    <!-- DRIP helper paths: teardrop shape, wider near top, tapers to rounded tip -->
+    <!-- Drip formula: starts at rose bottom edge, hangs down with gravity -->
+
+    <!-- Far-left drip: x=168, starts y=195, length=28 -->
+    <path d="M168,195 C164,200 163,207 164,214 C165,219 167,223 168,223 C169,223 171,219 172,214 C173,207 172,200 168,195 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="168" cy="225" r="4" fill="url(#dripBead)" opacity="0.85"/>
+
+    <!-- Left drip: x=181, starts y=200, length=52 -->
+    <path d="M181,200 C177,207 175,218 176,232 C177,244 179,251 181,252 C183,251 185,244 186,232 C187,218 185,207 181,200 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="181" cy="255" r="5.5" fill="url(#dripBead)" opacity="0.9"/>
+
+    <!-- Center-left drip: x=195, starts y=204, length=78 -->
+    <path d="M195,204 C190,213 188,228 189,246 C190,262 193,274 195,276 C197,274 200,262 201,246 C202,228 200,213 195,204 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="195" cy="280" r="6.5" fill="url(#dripBead)" opacity="0.92"/>
+
+    <!-- Center drip (longest): x=207, starts y=206, length=96 -->
+    <path d="M207,206 C202,216 200,234 201,254 C202,272 205,286 207,288 C209,286 212,272 213,254 C214,234 212,216 207,206 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="207" cy="293" r="7.5" fill="url(#dripBead)" opacity="0.95"/>
+
+    <!-- Center-right drip: x=220, starts y=204, length=68 -->
+    <path d="M220,204 C215,213 213,227 214,244 C215,258 218,269 220,271 C222,269 225,258 226,244 C227,227 225,213 220,204 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="220" cy="275" r="6" fill="url(#dripBead)" opacity="0.9"/>
+
+    <!-- Right drip: x=233, starts y=200, length=44 -->
+    <path d="M233,200 C229,207 227,218 228,230 C229,239 231,245 233,246 C235,245 237,239 238,230 C239,218 237,207 233,200 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="233" cy="249" r="5" fill="url(#dripBead)" opacity="0.87"/>
+
+    <!-- Far-right drip: x=246, starts y=194, length=24 -->
+    <path d="M246,194 C243,199 241,206 242,212 C243,217 245,220 246,220 C247,220 249,217 250,212 C251,206 249,199 246,194 Z"
+      fill="url(#dripGrad)"/>
+    <circle cx="246" cy="222" r="3.5" fill="url(#dripBead)" opacity="0.8"/>
+
+    <!-- Very thin thread drip (almost fallen): x=211, starts y=208, length=115 -->
+    <path d="M211,208 C209,215 208,230 209,255 C210,275 210,295 211,323 C212,295 212,275 213,255 C214,230 213,215 211,208 Z"
+      fill="url(#dripGrad)" opacity="0.75"/>
+    <circle cx="211" cy="327" r="5" fill="url(#dripBead)" opacity="0.7"/>
+
+    <!-- Side drip left (from side petal edge): starts from left side of rose -->
+    <path d="M120,118 C117,122 115,128 116,134 C117,139 119,142 120,142 C121,142 123,139 124,134 C125,128 123,122 120,118 Z"
+      fill="url(#dripGrad)" opacity="0.6"/>
+
+    <!-- Side drip right -->
+    <path d="M290,112 C287,117 286,123 287,129 C288,134 290,137 291,137 C292,137 294,134 295,129 C296,123 295,117 291,112 Z"
+      fill="url(#dripGrad)" opacity="0.55"/>
+
+  </g><!-- /drips -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 3 — ROSE PETALS  (rose center at 205, 115)
+  ═══════════════════════════════════════════════════════════ -->
+  <g transform="translate(205,115)">
+
+    <!-- ── OUTER PETALS (5 × 72°) — large spreading petals ── -->
+    <!-- The meltPetal gradient in userSpaceOnUse is centered at (205,115) = (0,0) here,
+         so gradients correctly show gold at petal bases and crimson at tips. -->
+    <g fill="url(#meltPetal)">
+      <path d="M 0,2 C -26,-2 -46,-24 -42,-56 C -38,-78 -16,-88 0,-87 C 16,-88 38,-78 42,-56 C 46,-24 26,-2 0,2 Z"
+        transform="rotate(0)"/>
+      <path d="M 0,2 C -26,-2 -46,-24 -42,-56 C -38,-78 -16,-88 0,-87 C 16,-88 38,-78 42,-56 C 46,-24 26,-2 0,2 Z"
+        transform="rotate(72)"/>
+      <path d="M 0,2 C -26,-2 -46,-24 -42,-56 C -38,-78 -16,-88 0,-87 C 16,-88 38,-78 42,-56 C 46,-24 26,-2 0,2 Z"
+        transform="rotate(144)"/>
+      <path d="M 0,2 C -26,-2 -46,-24 -42,-56 C -38,-78 -16,-88 0,-87 C 16,-88 38,-78 42,-56 C 46,-24 26,-2 0,2 Z"
+        transform="rotate(216)"/>
+      <path d="M 0,2 C -26,-2 -46,-24 -42,-56 C -38,-78 -16,-88 0,-87 C 16,-88 38,-78 42,-56 C 46,-24 26,-2 0,2 Z"
+        transform="rotate(288)"/>
+    </g>
+
+    <!-- Outer petal highlight ridges (bright molten streak along each petal center) -->
+    <g stroke="#FFD880" stroke-width="1.5" fill="none" opacity="0.55" filter="url(#ridge)">
+      <path d="M -3,0 C -5,-22 -6,-50 -3,-80" transform="rotate(0)"/>
+      <path d="M -3,0 C -5,-22 -6,-50 -3,-80" transform="rotate(72)"/>
+      <path d="M -3,0 C -5,-22 -6,-50 -3,-80" transform="rotate(144)"/>
+      <path d="M -3,0 C -5,-22 -6,-50 -3,-80" transform="rotate(216)"/>
+      <path d="M -3,0 C -5,-22 -6,-50 -3,-80" transform="rotate(288)"/>
+    </g>
+
+    <!-- ── MIDDLE PETALS (5 × 72°, 36° offset) ── -->
+    <g fill="url(#meltPetalBright)">
+      <path d="M 0,2 C -18,-2 -34,-18 -30,-48 C -26,-66 -11,-73 0,-72 C 11,-73 26,-66 30,-48 C 34,-18 18,-2 0,2 Z"
+        transform="rotate(36)"/>
+      <path d="M 0,2 C -18,-2 -34,-18 -30,-48 C -26,-66 -11,-73 0,-72 C 11,-73 26,-66 30,-48 C 34,-18 18,-2 0,2 Z"
+        transform="rotate(108)"/>
+      <path d="M 0,2 C -18,-2 -34,-18 -30,-48 C -26,-66 -11,-73 0,-72 C 11,-73 26,-66 30,-48 C 34,-18 18,-2 0,2 Z"
+        transform="rotate(180)"/>
+      <path d="M 0,2 C -18,-2 -34,-18 -30,-48 C -26,-66 -11,-73 0,-72 C 11,-73 26,-66 30,-48 C 34,-18 18,-2 0,2 Z"
+        transform="rotate(252)"/>
+      <path d="M 0,2 C -18,-2 -34,-18 -30,-48 C -26,-66 -11,-73 0,-72 C 11,-73 26,-66 30,-48 C 34,-18 18,-2 0,2 Z"
+        transform="rotate(324)"/>
+    </g>
+
+    <!-- Middle petal highlight ridges -->
+    <g stroke="#FFE890" stroke-width="1.2" fill="none" opacity="0.5" filter="url(#ridge)">
+      <path d="M -2,0 C -4,-16 -5,-38 -2,-65" transform="rotate(36)"/>
+      <path d="M -2,0 C -4,-16 -5,-38 -2,-65" transform="rotate(108)"/>
+      <path d="M -2,0 C -4,-16 -5,-38 -2,-65" transform="rotate(180)"/>
+      <path d="M -2,0 C -4,-16 -5,-38 -2,-65" transform="rotate(252)"/>
+      <path d="M -2,0 C -4,-16 -5,-38 -2,-65" transform="rotate(324)"/>
+    </g>
+
+    <!-- ── INNER PETALS (5 × 72°, 0° — same as outer but smaller) ── -->
+    <g fill="url(#meltPetalBright)">
+      <path d="M 0,2 C -13,-1 -24,-14 -21,-40 C -18,-56 -7,-62 0,-61 C 7,-62 18,-56 21,-40 C 24,-14 13,-1 0,2 Z"
+        transform="rotate(0)"/>
+      <path d="M 0,2 C -13,-1 -24,-14 -21,-40 C -18,-56 -7,-62 0,-61 C 7,-62 18,-56 21,-40 C 24,-14 13,-1 0,2 Z"
+        transform="rotate(72)"/>
+      <path d="M 0,2 C -13,-1 -24,-14 -21,-40 C -18,-56 -7,-62 0,-61 C 7,-62 18,-56 21,-40 C 24,-14 13,-1 0,2 Z"
+        transform="rotate(144)"/>
+      <path d="M 0,2 C -13,-1 -24,-14 -21,-40 C -18,-56 -7,-62 0,-61 C 7,-62 18,-56 21,-40 C 24,-14 13,-1 0,2 Z"
+        transform="rotate(216)"/>
+      <path d="M 0,2 C -13,-1 -24,-14 -21,-40 C -18,-56 -7,-62 0,-61 C 7,-62 18,-56 21,-40 C 24,-14 13,-1 0,2 Z"
+        transform="rotate(288)"/>
+    </g>
+
+    <!-- ── SPIRAL CORE PETALS (almost fully molten, near-white/gold) ── -->
+    <g fill="url(#meltCore)">
+      <path d="M 0,1 C -9,-1 -16,-12 -14,-30 C -12,-42 -5,-47 0,-46 C 5,-47 12,-42 14,-30 C 16,-12 9,-1 0,1 Z"
+        transform="rotate(18)"/>
+      <path d="M 0,1 C -9,-1 -16,-12 -14,-30 C -12,-42 -5,-47 0,-46 C 5,-47 12,-42 14,-30 C 16,-12 9,-1 0,1 Z"
+        transform="rotate(90)"/>
+      <path d="M 0,1 C -9,-1 -16,-12 -14,-30 C -12,-42 -5,-47 0,-46 C 5,-47 12,-42 14,-30 C 16,-12 9,-1 0,1 Z"
+        transform="rotate(162)"/>
+      <path d="M 0,1 C -9,-1 -16,-12 -14,-30 C -12,-42 -5,-47 0,-46 C 5,-47 12,-42 14,-30 C 16,-12 9,-1 0,1 Z"
+        transform="rotate(234)"/>
+      <path d="M 0,1 C -9,-1 -16,-12 -14,-30 C -12,-42 -5,-47 0,-46 C 5,-47 12,-42 14,-30 C 16,-12 9,-1 0,1 Z"
+        transform="rotate(306)"/>
+
+      <!-- Innermost near-liquid petals (asymmetric to suggest spiral curl) -->
+      <path d="M 0,1 C -6,0 -11,-8 -9,-20 C -7,-28 -2,-33 2,-31 C 6,-29 9,-22 8,-13 C 7,-6 4,0 0,1 Z"
+        transform="rotate(10)" opacity="0.9"/>
+      <path d="M 0,1 C -6,0 -11,-8 -9,-20 C -7,-28 -2,-33 2,-31 C 6,-29 9,-22 8,-13 C 7,-6 4,0 0,1 Z"
+        transform="rotate(82)" opacity="0.9"/>
+      <path d="M 0,1 C -6,0 -11,-8 -9,-20 C -7,-28 -2,-33 2,-31 C 6,-29 9,-22 8,-13 C 7,-6 4,0 0,1 Z"
+        transform="rotate(154)" opacity="0.9"/>
+      <path d="M 0,1 C -6,0 -11,-8 -9,-20 C -7,-28 -2,-33 2,-31 C 6,-29 9,-22 8,-13 C 7,-6 4,0 0,1 Z"
+        transform="rotate(226)" opacity="0.9"/>
+    </g>
+
+    <!-- ── CENTER WHITE-HOT BLOOM ── -->
+    <!-- The core is so hot it's almost white, bleaching outward -->
+    <circle cx="0" cy="0" r="22" fill="#FFE070" opacity="0.45" filter="url(#glow5)"/>
+    <circle cx="0" cy="0" r="14" fill="#FFF8D0" opacity="0.65" filter="url(#glow2)"/>
+    <circle cx="0" cy="0" r="8"  fill="#FFFFFF"  opacity="0.85" filter="url(#whiteHot)"/>
+
+    <!-- Gold molten center button -->
+    <circle cx="0" cy="0" r="11">
+      <animate attributeName="r" values="10;12;10" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
+      <!-- Static fallback for screenshot -->
+    </circle>
+    <circle cx="0" cy="0" r="11" fill="#FFD060"/>
+    <circle cx="-3" cy="-3" r="4.5" fill="#FFFFFF" opacity="0.6"/>
+    <!-- Pollen sparks -->
+    <circle cx="7"  cy="-5" r="2"   fill="#FFE870" opacity="0.9"/>
+    <circle cx="-8" cy="-3" r="1.7" fill="#FFE870" opacity="0.85"/>
+    <circle cx="4"  cy="8"  r="1.8" fill="#FFD060" opacity="0.8"/>
+    <circle cx="-5" cy="7"  r="1.5" fill="#FFD060" opacity="0.75"/>
+    <circle cx="9"  cy="3"  r="1.3" fill="#FFC040" opacity="0.7"/>
+
+  </g><!-- /rose group -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 4 — MOLTEN POOL (glowing puddle below drips)
+  ═══════════════════════════════════════════════════════════ -->
+  <!-- Outer glow of pool -->
+  <ellipse cx="205" cy="305" rx="75" ry="16"
+    fill="#FF5010" opacity="0.3" filter="url(#glow12)"/>
+  <!-- Main pool body -->
+  <ellipse cx="205" cy="305" rx="62" ry="11" fill="url(#poolGrad)"/>
+  <!-- Bright reflection on pool surface -->
+  <ellipse cx="200" cy="303" rx="22" ry="4"
+    fill="#FFE880" opacity="0.5" filter="url(#glow2)"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 5 — GOLD SPARKLE STARS (float around the rose)
+  ═══════════════════════════════════════════════════════════ -->
+  <g fill="#FFD060" filter="url(#goldGlow)">
+    <!-- Top-left, large -->
+    <path d="M68,48 L70.5,57 L79,59 L70.5,61 L68,70 L65.5,61 L57,59 L65.5,57 Z"/>
+    <!-- Top-right, medium -->
+    <path d="M338,54 L340.2,62 L348,64 L340.2,66 L338,74 L335.8,66 L328,64 L335.8,62 Z"/>
+    <!-- Upper-left small -->
+    <path d="M110,15 L111.5,21 L117,22.5 L111.5,24 L110,30 L108.5,24 L103,22.5 L108.5,21 Z"/>
+    <!-- Upper-right tiny -->
+    <path d="M298,22 L299,26 L303,27 L299,28 L298,32 L297,28 L293,27 L297,26 Z" opacity="0.8"/>
+    <!-- Right side -->
+    <path d="M370,108 L372,116 L380,118 L372,120 L370,128 L368,120 L360,118 L368,116 Z"/>
+    <!-- Left side -->
+    <path d="M34,102 L36,110 L44,112 L36,114 L34,122 L32,114 L24,112 L32,110 Z"/>
+    <!-- Mid-left floating -->
+    <path d="M80,168 L81,172 L85,173 L81,174 L80,178 L79,174 L75,173 L79,172 Z" opacity="0.7"/>
+    <!-- Mid-right floating -->
+    <path d="M326,162 L327,166 L331,167 L327,168 L326,172 L325,168 L321,167 L325,166 Z" opacity="0.7"/>
+    <!-- Extra tiny top -->
+    <path d="M196,14 L197,18 L201,19 L197,20 L196,24 L195,20 L191,19 L195,18 Z" opacity="0.65"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LAYER 6 — BRAND NAME TEXT
+  ═══════════════════════════════════════════════════════════ -->
+  <!-- "The" in flowing script -->
+  <text
+    x="205" y="332"
+    font-family="'Great Vibes', 'Palatino Linotype', cursive"
+    font-size="24"
+    fill="#FFD060"
+    text-anchor="middle"
+    filter="url(#goldGlow)">The</text>
+
+  <!-- "ENCHANTED ROSIE" in display serif -->
+  <text
+    x="205" y="365"
+    font-family="'Cormorant Garamond', 'Palatino Linotype', 'Georgia', serif"
+    font-size="28"
+    font-weight="600"
+    fill="url(#txtGold)"
+    text-anchor="middle"
+    letter-spacing="5">ENCHANTED ROSIE</text>
+
+  <!-- Decorative rule lines -->
+  <line x1="18"  y1="354" x2="108" y2="354" stroke="#C9A84C" stroke-width="0.65" opacity="0.4"/>
+  <line x1="302" y1="354" x2="442" y2="354" stroke="#C9A84C" stroke-width="0.65" opacity="0.4"/>
+  <circle cx="113" cy="354" r="2.5" fill="#F0C040" opacity="0.6"/>
+  <circle cx="297" cy="354" r="2.5" fill="#F0C040" opacity="0.6"/>
+  <path d="M205,351 L208,354 L205,357 L202,354 Z" fill="#FFD060" opacity="0.4"/>
+</svg>

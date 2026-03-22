@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Enchanted Rosie — Magical Bag Charms &amp; Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Great+Vibes&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── RESET & ROOT ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:        #0D0620;
+      --royal:       #1A0638;
+      --purple:      #3B0764;
+      --violet:      #9333EA;
+      --lavender:    #C084FC;
+      --gold:        #C9A84C;
+      --gold-bright: #F0C040;
+      --gold-pale:   #FDE68A;
+      --cream:       #FDF8F0;
+      --text-muted:  #9D8FAA;
+      --card-bg:     rgba(255,255,255,0.03);
+      --card-border: rgba(201,168,76,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes particleDrift {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      8%   { opacity: 1; }
+      90%  { opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(540deg) scale(1.1); opacity: 0; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes rotateStar {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes pulseGold {
+      0%, 100% { opacity: 0.6; }
+      50%       { opacity: 1; }
+    }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PARTICLES ── */
+    .particle {
+      position: absolute;
+      color: var(--gold-bright);
+      pointer-events: none;
+      animation: particleDrift linear infinite;
+      z-index: 1;
+      user-select: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(13,6,32,0.95), transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .nav-logo img {
+      height: 52px;
+      width: auto;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 9px 22px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--deep) !important;
+      border-radius: 5px;
+      font-weight: 600 !important;
+      letter-spacing: 0.15em !important;
+      box-shadow: 0 2px 16px rgba(201,168,76,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    .nav-cta:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 24px rgba(201,168,76,0.5) !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(59,7,100,0.8) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(147,51,234,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 70%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        var(--deep);
+    }
+    .hero-eyebrow {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--gold);
+      animation: heroReveal 0.8s ease 0.2s both;
+      margin-bottom: 8px;
+      position: relative; z-index: 2;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      animation: heroReveal 0.9s ease 0.4s both;
+      position: relative; z-index: 2;
+      max-width: 900px;
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-tagline {
+      font-family: 'Raleway', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: 24px;
+      animation: heroReveal 0.9s ease 0.6s both;
+      position: relative; z-index: 2;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      animation: heroReveal 0.9s ease 0.8s both;
+      position: relative; z-index: 2;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-gold {
+      padding: 14px 36px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--deep);
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.35), 0 0 0 0 rgba(201,168,76,0);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 36px rgba(201,168,76,0.55);
+    }
+    .btn-gold:active { transform: translateY(0) scale(0.99); }
+    .btn-outline {
+      padding: 14px 36px;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+      transform: translateY(-2px);
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulseGold 2s ease infinite;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--purple);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      overflow: hidden;
+      padding: 14px 0;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-text {
+      display: inline-flex;
+      gap: 40px;
+      padding-right: 40px;
+    }
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .marquee-sep { color: var(--lavender); opacity: 0.6; }
+
+    /* ── SECTION LAYOUT ── */
+    section { position: relative; z-index: 1; }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::before { content: '✦'; }
+
+    /* ── PRODUCTS SECTION ── */
+    .products-section {
+      padding: 100px 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(59,7,100,0.4) 0%, transparent 60%),
+        var(--deep);
+    }
+    .products-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .products-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .products-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .products-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 14px;
+      letter-spacing: 0.05em;
+      font-weight: 300;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    /* ── PRODUCT CARD ── */
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(147,51,234,0.2), 0 8px 24px rgba(201,168,76,0.12);
+      border-color: rgba(201,168,76,0.35);
+    }
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,6,32,0.7) 0%, rgba(13,6,32,0.1) 50%, transparent 100%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .product-theme-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      background: rgba(13,6,32,0.75);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 20px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      backdrop-filter: blur(6px);
+    }
+    .product-info {
+      padding: 22px 22px 20px;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .product-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .product-price span {
+      font-size: 13px;
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .btn-shop {
+      padding: 10px 22px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--deep);
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-shop:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    }
+    .btn-shop:active { transform: scale(0.98); }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      padding: 100px 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 0% 50%, rgba(59,7,100,0.5) 0%, transparent 60%),
+        var(--royal);
+    }
+    .story-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-visual {
+      position: relative;
+    }
+    .story-img-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .story-img-frame img {
+      width: 100%;
+      display: block;
+    }
+    .story-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(147,51,234,0.3), rgba(201,168,76,0.15));
+      mix-blend-mode: color;
+      pointer-events: none;
+    }
+    .story-deco {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-deco-inner {
+      width: 70px;
+      height: 70px;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--gold);
+      animation: rotateStar 12s linear infinite;
+    }
+    .story-text {}
+    .story-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .story-heading em { font-style: italic; color: var(--gold); }
+    .story-body {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .story-quote {
+      border-left: 2px solid rgba(201,168,76,0.4);
+      padding-left: 20px;
+      margin: 28px 0;
+    }
+    .story-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--lavender);
+      line-height: 1.5;
+    }
+
+    /* ── POSHMARK STRIP ── */
+    .poshmark-strip {
+      padding: 48px 0;
+      background: var(--deep);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .poshmark-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .poshmark-text {}
+    .poshmark-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .poshmark-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .poshmark-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 300;
+    }
+
+    /* ── INSTAGRAM SECTION ── */
+    .instagram-section {
+      padding: 100px 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(147,51,234,0.2) 0%, transparent 60%),
+        var(--purple);
+      text-align: center;
+    }
+    .instagram-header { margin-bottom: 48px; }
+    .instagram-handle {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .instagram-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+    .insta-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .insta-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .insta-cell:hover img { transform: scale(1.08); }
+    .insta-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(147,51,234,0.3), rgba(201,168,76,0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .insta-cell:hover::after { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 56px 48px 36px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-logo img { height: 64px; width: auto; margin-bottom: 16px; }
+    .footer-tagline {
+      font-family: 'Great Vibes', cursive;
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .footer-bio {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 300;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .section-inner { padding: 0 24px; }
+      .story-inner { grid-template-columns: 1fr; gap: 40px; }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+      footer { padding: 48px 24px 28px; }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <img src="brand_assets/logo.svg" alt="The Enchanted Rosie"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#collection">Shop</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="https://poshmark.com/closet/gabriellewhelan" target="_blank" rel="noopener">Poshmark</a></li>
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#collection" class="nav-cta">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <!-- Particles injected by JS -->
+    <div class="hero-eyebrow">Welcome to</div>
+    <h1 class="hero-title">The <em>Enchanted</em><br/>Rosie</h1>
+    <p class="hero-tagline">Magical charm chains, handcrafted for your beloved bag</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn-gold">Shop the Collection</a>
+      <a href="https://poshmark.com/closet/gabriellewhelan" target="_blank" rel="noopener" class="btn-outline">View on Poshmark</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-text">
+        <span class="marquee-item">Charm Chains</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Bag Accessories</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">The Enchanted Rosie</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Bridgerton Inspired</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Under the Sea</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Pirate Chic</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Floral Gold</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Shop Now</span><span class="marquee-sep">✦</span>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-text" aria-hidden="true">
+        <span class="marquee-item">Charm Chains</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Bag Accessories</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">The Enchanted Rosie</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Bridgerton Inspired</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Under the Sea</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Pirate Chic</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Floral Gold</span><span class="marquee-sep">✦</span>
+        <span class="marquee-item">Shop Now</span><span class="marquee-sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="collection">
+    <div class="section-inner">
+      <div class="products-header">
+        <div class="section-label reveal">The Collection</div>
+        <h2 class="products-title reveal reveal-delay-1">
+          Every bag deserves<br/>a little <em>magic</em>
+        </h2>
+        <p class="products-sub reveal reveal-delay-2">
+          Clip-on charm chains inspired by the worlds you love · $23 each · Ships from the US
+        </p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Product 1: Bridgerton -->
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img
+              src="https://placehold.co/400x400/2D0A4E/E9D5FF?text=✦"
+              alt="Bridgerton-Inspired Pearl Charm Chain"/>
+            <div class="product-overlay"></div>
+            <div class="product-theme-tag">Bridgerton</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Pearl Charm Chain</h3>
+            <p class="product-desc">
+              Delicate pearls and dainty charms for a soft, coquette, Regency-era look. Inspired by Bridgerton's timeless elegance.
+            </p>
+            <div class="product-footer">
+              <div class="product-price">$23 <span>USD</span></div>
+              <!-- Replace href with your Stripe Payment Link -->
+              <a href="#" class="btn-shop">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Under the Sea -->
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-img-wrap">
+            <img
+              src="https://placehold.co/400x400/0A2540/F0C040?text=✦"
+              alt="Under the Sea Gold Charm Chain"/>
+            <div class="product-overlay"></div>
+            <div class="product-theme-tag">Under the Sea</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Ocean Charm Chain</h3>
+            <p class="product-desc">
+              Mermaids, seashells, and starfish in gold-tone. A dreamy ocean-inspired chain perfect for summer and Disney lovers.
+            </p>
+            <div class="product-footer">
+              <div class="product-price">$23 <span>USD</span></div>
+              <a href="#" class="btn-shop">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Pirate -->
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-img-wrap">
+            <img
+              src="https://placehold.co/400x400/1A1A2E/C0C0C0?text=✦"
+              alt="Pirate-Themed Silver Charm Chain"/>
+            <div class="product-overlay"></div>
+            <div class="product-theme-tag">Pirate Chic</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Pirate Charm Chain</h3>
+            <p class="product-desc">
+              Silver-tone charms with black accents bring a bold, adventurous edge to any shoulder bag. For the daring at heart.
+            </p>
+            <div class="product-footer">
+              <div class="product-price">$23 <span>USD</span></div>
+              <a href="#" class="btn-shop">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: Croquette -->
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-img-wrap">
+            <img
+              src="https://placehold.co/400x400/2D1B00/F0C040?text=✦"
+              alt="Croquette Gold Charm Chain"/>
+            <div class="product-overlay"></div>
+            <div class="product-theme-tag">Croquette</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Croquette Charm Chain</h3>
+            <p class="product-desc">
+              A playful, food-inspired gold charm chain that adds a fun and chic flair to your favorite shoulder bag.
+            </p>
+            <div class="product-footer">
+              <div class="product-price">$23 <span>USD</span></div>
+              <a href="#" class="btn-shop">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5: Floral -->
+        <div class="product-card reveal reveal-delay-4">
+          <div class="product-img-wrap">
+            <img
+              src="https://placehold.co/400x400/1A0A2E/D4A017?text=✦"
+              alt="Gold Floral Charm Chain"/>
+            <div class="product-overlay"></div>
+            <div class="product-theme-tag">Floral</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Floral Gold Charm Chain</h3>
+            <p class="product-desc">
+              Intricate floral detailing in warm gold-tone. Elegant and timeless — the perfect everyday charm for your bag.
+            </p>
+            <div class="product-footer">
+              <div class="product-price">$23 <span>USD</span></div>
+              <a href="#" class="btn-shop">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story-section" id="story">
+    <div class="section-inner">
+      <div class="story-inner">
+
+        <div class="story-visual reveal">
+          <div class="story-img-frame">
+            <img src="https://placehold.co/560x620/3B0764/C084FC?text=The+Enchanted+Rosie" alt="The Enchanted Rosie Story"/>
+          </div>
+          <div class="story-deco">
+            <div class="story-deco-inner">✦</div>
+          </div>
+        </div>
+
+        <div class="story-text">
+          <div class="section-label reveal">Our Story</div>
+          <h2 class="story-heading reveal reveal-delay-1">
+            Born from a love of<br/><em>beautiful things</em>
+          </h2>
+          <p class="story-body reveal reveal-delay-2">
+            The Enchanted Rosie started with one simple idea: your bag shouldn't just hold your world — it should reflect it. Every charm chain we create is a tiny story, a wearable world you carry with you.
+          </p>
+          <div class="story-quote reveal reveal-delay-3">
+            <p>"Every bag deserves a little enchantment."</p>
+          </div>
+          <p class="story-body reveal reveal-delay-3">
+            From Bridgerton-inspired pearls to mermaid-core ocean charms, each piece is designed for the woman who sees magic in everyday things. Clip it on, and take a little story wherever you go.
+          </p>
+          <div style="margin-top:32px;" class="reveal reveal-delay-4">
+            <a href="#collection" class="btn-gold">Shop the Collection</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POSHMARK STRIP -->
+  <div class="poshmark-strip">
+    <div class="section-inner">
+      <div class="poshmark-inner">
+        <div class="poshmark-text reveal">
+          <div class="poshmark-eyebrow">Also find us on</div>
+          <div class="poshmark-heading">Poshmark</div>
+          <div class="poshmark-sub">Browse our full closet at @gabriellewhelan</div>
+        </div>
+        <a
+          href="https://poshmark.com/closet/gabriellewhelan"
+          target="_blank"
+          rel="noopener"
+          class="btn-outline reveal reveal-delay-1">
+          Visit Our Closet →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <section class="instagram-section" id="instagram">
+    <div class="section-inner">
+      <div class="instagram-header">
+        <div class="section-label reveal" style="justify-content:center;">Follow Along</div>
+        <div class="instagram-handle reveal reveal-delay-1">@theenchantedrosie</div>
+        <p class="instagram-sub reveal reveal-delay-2">New charms, new stories — follow us on Instagram for the latest drops</p>
+      </div>
+
+      <div class="instagram-grid reveal reveal-delay-1">
+        <div class="insta-cell"><img src="https://placehold.co/200x200/3B0764/F0C040?text=✦" alt=""/></div>
+        <div class="insta-cell"><img src="https://placehold.co/200x200/1A0638/C084FC?text=✦" alt=""/></div>
+        <div class="insta-cell"><img src="https://placehold.co/200x200/2D0A4E/E9D5FF?text=✦" alt=""/></div>
+        <div class="insta-cell"><img src="https://placehold.co/200x200/0D0620/F0C040?text=✦" alt=""/></div>
+        <div class="insta-cell"><img src="https://placehold.co/200x200/3B0764/C9A84C?text=✦" alt=""/></div>
+        <div class="insta-cell"><img src="https://placehold.co/200x200/1A0A2E/A78BFA?text=✦" alt=""/></div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <a
+          href="https://www.instagram.com/theenchantedrosie"
+          target="_blank"
+          rel="noopener"
+          class="btn-gold">
+          Follow on Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <img src="brand_assets/logo.svg" alt="The Enchanted Rosie" class="footer-logo" style="height:64px;width:auto;display:block;margin-bottom:16px;"/>
+        <div class="footer-tagline">The Enchanted Rosie</div>
+        <p class="footer-bio">
+          Magical charm chains and bag accessories for the woman who carries a little story everywhere she goes.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#collection">All Charms</a></li>
+          <li><a href="#collection">Bridgerton Collection</a></li>
+          <li><a href="#collection">Ocean &amp; Sea</a></li>
+          <li><a href="#collection">Floral Gold</a></li>
+          <li><a href="https://poshmark.com/closet/gabriellewhelan" target="_blank" rel="noopener">Poshmark Closet</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/theenchantedrosie" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://poshmark.com/closet/gabriellewhelan" target="_blank" rel="noopener">Poshmark</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="mailto:hello@theenchantedrosie.com">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 The Enchanted Rosie · All rights reserved</span>
+      <span>Made with ✦ magic</span>
+    </div>
+  </footer>
+
+  <script>
+    // ── FLOATING PARTICLES ──
+    (function() {
+      const hero = document.querySelector('.hero');
+      const symbols = ['✦', '✧', '⋆', '✺', '✸', '❋', '·'];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.top = (20 + Math.random() * 80) + '%';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.animationDuration = (7 + Math.random() * 8) + 's';
+        p.style.fontSize = (7 + Math.random() * 14) + 'px';
+        p.style.opacity = (0.2 + Math.random() * 0.6).toString();
+        p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        hero.appendChild(p);
+      }
+    })();
+
+    // ── SCROLL REVEAL ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
